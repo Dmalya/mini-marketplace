@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: inventory-command
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+    acks: all
+    retries: 10
+    properties:
+      enable.idempotence: true
+      max.in.flight.requests.per.connection: 5
+      delivery.timeout.ms: 120000
+      request.timeout.ms: 30000
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/inventory_db
+    username: marketplace
+    password: marketplace
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
